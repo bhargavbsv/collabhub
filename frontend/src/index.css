@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: #f7f6f3;
+  --color-foreground: #1a1a1a;
+  --color-muted: #6b6b6b;
+  --color-muted-foreground: #8a8a8a;
+  --color-border: #e5e4e0;
+  --color-card: #ffffff;
+  --color-card-foreground: #1a1a1a;
+  --color-primary: #1a1a1a;
+  --color-primary-foreground: #f7f6f3;
+  --color-secondary: #efeeea;
+  --color-secondary-foreground: #1a1a1a;
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #ffffff;
+  --color-success: #16a34a;
+  --color-warning: #ca8a04;
+  --color-info: #2563eb;
+  --color-accent: #2d2d2d;
+  --color-sidebar: #ffffff;
+  --color-sidebar-foreground: #1a1a1a;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+}
+
+.dark {
+  --color-background: #0f0f0f;
+  --color-foreground: #f0f0f0;
+  --color-muted: #a3a3a3;
+  --color-muted-foreground: #737373;
+  --color-border: #2a2a2a;
+  --color-card: #171717;
+  --color-card-foreground: #f0f0f0;
+  --color-primary: #f0f0f0;
+  --color-primary-foreground: #0f0f0f;
+  --color-secondary: #262626;
+  --color-secondary-foreground: #f0f0f0;
+  --color-accent: #d4d4d4;
+  --color-sidebar: #141414;
+  --color-sidebar-foreground: #f0f0f0;
+  --color-surface: #171717;
+  --color-surface-elevated: #1f1f1f;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
